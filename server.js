@@ -3,6 +3,8 @@ const app=require('./src/app');
 const connectDB =require("./src/db/db")
 connectDB()
 
-app.listen(3000,()=>{
-    console.log("Server is running on port http://localhost:3000")
+const port = 3000
+
+app.listen(port,()=>{
+    console.log(`Server is running on port ${port}` )
 })
