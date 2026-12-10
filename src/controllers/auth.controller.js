@@ -21,6 +21,12 @@ async function registerUser(req,res){
     const token=jwt.sign({
         id:user._id
     },process.env.JWT_SECRET)
+    res.cookie("token", token, {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production"
+    })
+
     res.status(201).json({
         message:"User register successfully",
         user,
